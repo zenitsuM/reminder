@@ -1,0 +1,17 @@
+{
+  "name": "DayBloom",
+  "short_name": "DayBloom",
+  "description": "Plan your day, track habits, keep a journal, and review your calendar. Records are saved to your account.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "id": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FCF9F4",
+  "theme_color": "#8C7865",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

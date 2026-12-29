@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>DayBloom: Plan your day, track habits, keep a journal</title>
+  <meta name="description" content="DayBloom is a daily planner with a to-do list, timed schedule, habit tracker, journal, and calendar. Your records are saved to your account.">
+  <meta name="theme-color" content="#8C7865">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DayBloom">
+  <meta property="og:title" content="DayBloom: Plan your day">
+  <meta property="og:description" content="Tasks, a timed schedule, habit tracking, and a journal for every day, saved to your account.">
+  <!-- Replace YOUR-DOMAIN with your live Netlify or custom domain. Social scrapers need absolute URLs. -->
+  <meta property="og:image" content="https://YOUR-DOMAIN/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DayBloom: Plan your day">
+  <meta name="twitter:description" content="Tasks, a timed schedule, habit tracking, and a journal for every day, saved to your account.">
+  <meta name="twitter:image" content="https://YOUR-DOMAIN/assets/og-image.png">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="i-dawn" viewBox="0 0 24 24"><path d="M3.5 17a8.5 8.5 0 0 1 17 0"/><path d="M2 20.5h20"/><path d="M12 5.5v2"/><path d="M5.2 9.2l1.4 1.2"/><path d="M18.8 9.2l-1.4 1.2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9.5 7V4.5h5V7"/><path d="M6.5 7l1 13h9l1-13"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M14 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4"/><path d="M10 16l-4-4 4-4"/><path d="M6 12h10"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-retry" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+</svg>
+
+<div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+<!-- Loading -->
+<section id="screen-loading" class="screen screen-center">
+  <p class="loading-text">Opening DayBloom…</p>
+</section>
+
+<!-- Sign in and create account -->
+<section id="screen-auth" class="screen auth-screen" hidden>
+  <aside class="auth-aside">
+    <div>
+      <div class="brand"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-dawn"></use></svg><span>DayBloom</span></div>
+      <h2 class="aside-title">Plan each day, then keep the record.</h2>
+      <p class="aside-copy">Tasks, a timed schedule, habit check-ins, and a journal for every date. Everything is saved to your account, so the same day is waiting on your phone and your desktop.</p>
+    </div>
+    <ul class="aside-list">
+      <li>To-do list with priorities and categories</li>
+      <li>Timed schedule with overlap warnings</li>
+      <li>Habit check-ins with a 14-day history grid</li>
+      <li>Journal prompts and a daily mood check-in</li>
+    </ul>
+    <svg class="composition" viewBox="0 0 400 240" aria-hidden="true" focusable="false">
+      <path d="M30 220A170 170 0 0 1 370 220" fill="none" stroke="#C4A375" stroke-width="1.5"/>
+      <path d="M70 220A130 130 0 0 1 330 220" fill="none" stroke="#D8C6AB" stroke-width="1"/>
+      <line x1="10" y1="220" x2="390" y2="220" stroke="#8C7865" stroke-width="1"/>
+      <g fill="#FCF9F4" stroke="#8C7865" stroke-width="1.5">
+        <circle cx="30" cy="220" r="6"/><circle cx="52.8" cy="135" r="6"/><circle cx="115" cy="72.8" r="6"/>
+        <circle cx="200" cy="50" r="6"/><circle cx="285" cy="72.8" r="6"/><circle cx="347.2" cy="135" r="6"/><circle cx="370" cy="220" r="6"/>
+      </g>
+      <circle cx="200" cy="50" r="3.5" fill="#8C7865"/>
+    </svg>
+  </aside>
+
+  <div class="auth-panel">
+    <div class="auth-card">
+      <div id="auth-tabs" class="auth-tabs" role="tablist" aria-label="Account">
+        <button type="button" role="tab" data-auth-mode="signin" aria-selected="true">Sign in</button>
+        <button type="button" role="tab" data-auth-mode="signup" aria-selected="false">Create account</button>
+      </div>
+      <div>
+        <h1 id="auth-title">Welcome back</h1>
+        <p id="auth-lead" class="hint">Sign in to open your planner.</p>
+      </div>
+      <form id="auth-form" class="auth-form" novalidate>
+        <label class="field"><span>Email</span>
+          <input id="auth-email" type="email" autocomplete="email" required placeholder="you@example.com">
+        </label>
+        <label id="auth-password-field" class="field"><span>Password</span>
+          <input id="auth-password" type="password" autocomplete="current-password" required placeholder="Your password">
+        </label>
+        <p id="auth-password-hint" class="hint" hidden>Use at least 8 characters.</p>
+        <button id="auth-submit" class="btn btn-primary btn-block" type="submit">Sign in</button>
+      </form>
+      <p id="auth-message" class="notice" role="status" hidden></p>
+      <button id="auth-switch" type="button" class="link-btn" data-target="forgot">Forgot password?</button>
+    </div>
+    <p class="legal-links"><a href="privacy.html">Privacy</a><span aria-hidden="true">·</span><a href="terms.html">Terms</a></p>
+  </div>
+</section>
+
+<!-- New password after a reset link -->
+<section id="screen-recovery" class="screen screen-center" hidden>
+  <div class="auth-card narrow">
+    <h1>Choose a new password</h1>
+    <p class="hint">Use at least 8 characters. You will be taken to your planner once it is saved.</p>
+    <form id="recovery-form" class="auth-form" novalidate>
+      <label class="field"><span>New password</span>
+        <input id="recovery-password" type="password" autocomplete="new-password" required>
+      </label>
+      <label class="field"><span>Confirm new password</span>
+        <input id="recovery-confirm" type="password" autocomplete="new-password" required>
+      </label>
+      <button id="recovery-submit" class="btn btn-primary btn-block" type="submit">Save new password</button>
+    </form>
+    <p id="recovery-message" class="notice" role="status" hidden></p>
+  </div>
+</section>
+
+<!-- Signed-in application -->
+<section id="screen-app" class="screen app-screen" hidden>
+  <header class="app-header">
+    <div class="brand"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-dawn"></use></svg><span>DayBloom</span></div>
+    <nav class="tabs" aria-label="Main navigation">
+      <button type="button" class="tab" data-view="today" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg><span>Today</span></button>
+      <button type="button" class="tab" data-view="calendar"><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg><span>Calendar</span></button>
+      <button type="button" class="tab" data-view="history"><svg class="icon" aria-hidden="true"><use href="#i-history"></use></svg><span>History</span></button>
+    </nav>
+    <div class="account">
+      <span id="account-email" class="account-email"></span>
+      <button id="sign-out" type="button" class="btn btn-ghost btn-small"><svg class="icon" aria-hidden="true"><use href="#i-logout"></use></svg><span>Sign out</span></button>
+    </div>
+  </header>
+
+  <main id="main" class="app-main" tabindex="-1">
+    <!-- Today -->
+    <section id="view-today" class="view" aria-label="Today">
+      <div id="today-unavailable" class="card unavailable" hidden>
+        <h2>This day did not load</h2>
+        <p class="hint">Check your connection, then try again. Nothing on this screen has been changed.</p>
+        <button id="retry-load" type="button" class="btn btn-secondary">Try again</button>
+      </div>
+
+      <div id="today-content" hidden>
+        <header class="today-head">
+          <div>
+            <p id="today-greeting" class="eyebrow"></p>
+            <h1 id="today-date"></h1>
+          </div>
+          <div class="day-nav">
+            <button id="prev-day" type="button" class="icon-btn" data-action="prev-day" aria-label="Previous day"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg></button>
+            <label class="date-picker"><span class="sr-only">Choose a date</span><input id="date-picker" type="date"></label>
+            <button id="next-day" type="button" class="icon-btn" data-action="next-day" aria-label="Next day"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button>
+            <button id="jump-today" type="button" class="btn btn-secondary btn-small" data-action="jump-today">Today</button>
+          </div>
+        </header>
+
+        <div id="save-status" class="save-status" data-state="idle" role="status" aria-live="polite">
+          <span class="save-dot" aria-hidden="true"></span>
+          <span id="save-text"></span>
+          <button id="retry-save" type="button" class="btn btn-ghost btn-small" data-action="retry-save" hidden>Retry</button>
+        </div>
+
+        <div class="today-grid">
+          <section class="card span-12 overview" aria-labelledby="overview-title">
+            <h2 id="overview-title" class="sr-only">Daily overview</h2>
+            <div class="ring-wrap">
+              <svg class="ring" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+                <circle class="ring-track" cx="60" cy="60" r="52"/>
+                <circle id="ring-value" class="ring-value" cx="60" cy="60" r="52" transform="rotate(-90 60 60)"/>
+              </svg>
+              <div class="ring-label">
+                <span id="progress-value" class="ring-number">0%</span>
+                <span class="ring-caption">complete</span>
+              </div>
+            </div>
+            <div class="overview-body">
+              <dl class="stats">
+                <div><dt>Tasks done</dt><dd id="stat-tasks">0 of 0</dd></div>
+                <div><dt>Remaining</dt><dd id="stat-remaining">0</dd></div>
+                <div><dt>Habits today</dt><dd id="stat-habits">0 of 0</dd></div>
+              </dl>
+              <p id="progress-hint" class="hint"></p>
+              <blockquote id="affirmation" class="affirmation"></blockquote>
+            </div>
+          </section>
+
+          <section class="card span-7" aria-labelledby="tasks-title">
+            <div class="card-head">
+              <h2 id="tasks-title">To-do list</h2>
+              <div id="task-filters" class="segmented" role="group" aria-label="Show tasks">
+                <button type="button" data-filter="all" aria-pressed="true">All</button>
+                <button type="button" data-filter="open" aria-pressed="false">Open</button>
+                <button type="button" data-filter="done" aria-pressed="false">Done</button>
+              </div>
+            </div>
+            <form id="task-form" class="composer" novalidate>
+              <label class="sr-only" for="task-input">New task</label>
+              <input id="task-input" maxlength="300" placeholder="Add a task" autocomplete="off">
+              <label class="sr-only" for="task-priority">Priority</label>
+              <select id="task-priority">
+                <option value="high">High</option>
+                <option value="medium" selected>Medium</option>
+                <option value="low">Low</option>
+              </select>
+              <label class="sr-only" for="task-category">Category</label>
+              <input id="task-category" list="category-options" maxlength="40" placeholder="Category" autocomplete="off">
+              <button class="btn btn-primary" type="submit">Add task</button>
+            </form>
+            <datalist id="category-options"></datalist>
+            <p id="task-error" class="notice" role="alert" hidden></p>
+            <div id="task-list" class="task-list"></div>
+          </section>
+
+          <section class="card span-5" aria-labelledby="schedule-title">
+            <div class="card-head"><h2 id="schedule-title">Daily schedule</h2></div>
+            <form id="activity-form" class="composer composer-schedule" novalidate>
+              <label class="sr-only" for="activity-title">Activity</label>
+              <input id="activity-title" maxlength="120" placeholder="Activity" autocomplete="off">
+              <label class="sr-only" for="activity-start">Start time</label>
+              <input id="activity-start" type="time" required>
+              <label class="sr-only" for="activity-end">End time</label>
+              <input id="activity-end" type="time" required>
+              <button class="btn btn-primary" type="submit">Add</button>
+            </form>
+            <p id="activity-error" class="notice" role="alert" hidden></p>
+            <ol id="activity-list" class="slot-list"></ol>
+          </section>
+
+          <section class="card span-5" aria-labelledby="habits-title">
+            <div class="card-head"><h2 id="habits-title">Habits</h2></div>
+            <div id="habit-suggestions" class="habit-suggestions" hidden></div>
+            <ol id="habit-list" class="habit-list"></ol>
+            <form id="habit-form" class="composer composer-habit" novalidate>
+              <label class="sr-only" for="habit-input">New habit</label>
+              <input id="habit-input" maxlength="80" placeholder="Add a habit" autocomplete="off">
+              <button id="habit-submit" class="btn btn-primary" type="submit">Add habit</button>
+            </form>
+            <p id="habit-error" class="notice" role="alert" hidden></p>
+          </section>
+
+          <section class="card span-7 journal" aria-labelledby="journal-title">
+            <div class="card-head"><h2 id="journal-title">Journal</h2></div>
+            <fieldset class="mood">
+              <legend>How I feel today</legend>
+              <div id="mood-group" class="mood-group"></div>
+            </fieldset>
+            <div class="prompts">
+              <label class="prompt" for="journal-gratitude"><span>What am I grateful for today?</span>
+                <textarea id="journal-gratitude" data-journal-key="gratitude" rows="2"></textarea>
+              </label>
+              <label class="prompt" for="journal-accomplished"><span>What did I accomplish?</span>
+                <textarea id="journal-accomplished" data-journal-key="accomplished" rows="2"></textarea>
+              </label>
+              <label class="prompt" for="journal-improve"><span>What could I improve tomorrow?</span>
+                <textarea id="journal-improve" data-journal-key="improve" rows="2"></textarea>
+              </label>
+              <label class="prompt" for="journal-feeling"><span>How am I feeling today?</span>
+                <textarea id="journal-feeling" data-journal-key="feeling" rows="2"></textarea>
+              </label>
+            </div>
+            <div class="journal-foot">
+              <p id="journal-message" class="notice" role="status" hidden></p>
+              <button id="journal-save" type="button" class="btn btn-primary">Save reflection</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- Calendar -->
+    <section id="view-calendar" class="view" aria-label="Calendar" hidden>
+      <div class="card">
+        <header class="card-head">
+          <div>
+            <p class="eyebrow">Calendar</p>
+            <h1 id="calendar-title"></h1>
+          </div>
+          <div class="cal-nav">
+            <button id="calendar-prev" type="button" class="icon-btn" aria-label="Previous month"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg></button>
+            <button id="calendar-today" type="button" class="btn btn-secondary btn-small">This month</button>
+            <button id="calendar-next" type="button" class="icon-btn" aria-label="Next month"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button>
+          </div>
+        </header>
+        <div class="weekday-row" aria-hidden="true">
+          <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+        </div>
+        <div id="calendar-grid" class="calendar-grid"></div>
+        <p id="calendar-summary" class="hint"></p>
+        <p class="hint">Select a date to open it in Today. Days with a saved record show a dot and a progress meter.</p>
+      </div>
+    </section>
+
+    <!-- History -->
+    <section id="view-history" class="view" aria-label="History" hidden>
+      <header class="history-top">
+        <div>
+          <p class="eyebrow">History</p>
+          <h1>Saved days</h1>
+        </div>
+        <button id="history-today" type="button" class="btn btn-primary">Return to today</button>
+      </header>
+      <div class="card">
+        <div class="card-head"><h2>Habits, last 14 days</h2></div>
+        <p id="habit-grid-empty" class="empty" hidden>Add habits in Today to see their history here.</p>
+        <div id="habit-grid" class="habit-grid"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Days with saved records</h2></div>
+        <p id="history-error" class="notice" role="alert" hidden></p>
+        <p id="history-empty" class="empty" hidden>No saved days yet. Plan today and your records will appear here.</p>
+        <div id="history-list" class="history-list"></div>
+        <button id="history-more" type="button" class="btn btn-secondary" hidden>Load more</button>
+      </div>
+    </section>
+  </main>
+</section>
+
+<!-- Edit dialog for tasks, schedule items, and habits -->
+<dialog id="edit-dialog" class="dialog" aria-labelledby="edit-title">
+  <form id="edit-form" class="dialog-body" novalidate>
+    <header class="dialog-head">
+      <h2 id="edit-title">Edit</h2>
+      <button type="button" class="icon-btn" data-action="close-dialog" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+    </header>
+    <div id="edit-fields" class="dialog-fields"></div>
+    <p id="edit-error" class="notice" role="alert" hidden></p>
+    <footer class="dialog-actions">
+      <button id="edit-delete" type="button" class="btn btn-danger">Delete</button>
+      <span class="grow"></span>
+      <button type="button" class="btn btn-secondary" data-action="close-dialog">Cancel</button>
+      <button type="submit" class="btn btn-primary">Save changes</button>
+    </footer>
+  </form>
+</dialog>
+
+</body>
+</html>
